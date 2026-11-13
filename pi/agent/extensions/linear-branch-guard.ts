@@ -15,7 +15,9 @@ A side-quest in service of GOSURF-1234.
 
 If it's not clear why we're doing this side-quest, ask the user for clarification. Do not invent a goal connection. If the MCP server is unavailable, ask the user rather than inventing a ticket number.
 
-If the user says to skip this check, or you're confident this work doesn't need a ticket, retry with ${OVERRIDE}="<substantive reason, at least 12 characters>" at the start of the bash command. Explain why no ticket is needed; convenience alone isn't a reason. This bypass is per tool call, not session-wide.`;
+Personal repositories, small fixes, and papercuts may support work elsewhere; they are not sufficient reasons to skip a ticket. If that connection is unclear, ask the user what prompted the change rather than assuming the work is unrelated.
+
+Override only if the user explicitly confirms no ticket is needed, or the branch is cut solely for a local test and will not be pushed. In either case, retry with ${OVERRIDE}="<substantive reason, at least 12 characters>" at the start of the bash command. Explain which exception applies; convenience alone isn't a reason. This bypass is per tool call, not session-wide.`;
 
 // A reminder, not a shell security boundary: inspect literal Git invocations,
 // not aliases, scripts, eval, substitutions, or commands inside shell wrappers.
