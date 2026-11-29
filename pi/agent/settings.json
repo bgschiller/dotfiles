@@ -16,6 +16,7 @@
         "-extensions/go-to-bed.ts",
         "-extensions/loop.ts",
         "-extensions/multi-edit.ts",
+        "-extensions/notify.ts",
         "+extensions/answer.ts"
       ],
       "skills": [
