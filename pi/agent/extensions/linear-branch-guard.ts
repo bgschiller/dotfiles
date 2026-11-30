@@ -123,7 +123,7 @@ export default function (pi: ExtensionAPI) {
 			}
 			if (!inWork(directory)) continue;
 			const branch = branchTarget(words.slice(i));
-			if (branch === undefined || /^GOSURF-[1-9]\d*(?:[-/_.]|$)/i.test(branch)) continue;
+			if (branch === undefined || /^[a-z]+-[1-9]\d*(?:[-/_.]|$)/i.test(branch)) continue;
 			if (override && override.length >= 12) {
 				if (ctx.hasUI) ctx.ui.notify(`linear-branch-guard: allowed "${branch}" — ${override}`, "warning");
 				continue;

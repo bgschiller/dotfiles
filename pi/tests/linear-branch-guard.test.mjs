@@ -20,6 +20,8 @@ for (const command of [
   'git switch -qc fix', 'git branch --copy main fix',
   'git branch -m fix', 'git branch -m old fix',
   'git switch -c "$BRANCH"', 'git -c core.hooksPath=/tmp checkout -b fix',
+  'git switch -c rel-0', 'git switch -c ink-123fix',
+  'git switch -c rel3297', 'git switch -c 123-456',
 ]) test(`blocks ${command}`, () => {
   const { result } = check(command);
   assert.equal(result?.block, true);
@@ -29,6 +31,8 @@ for (const command of [
 
 for (const command of [
   'git switch -c GOSURF-123-fix', 'git checkout -b gosurf-123/fix',
+  'git switch -c rel-3297', 'git switch -c ink-123',
+  'git switch -c rel-3297-fix', 'git checkout -b ink-123/fix',
   'git branch GOSURF-123', 'git worktree add -b GOSURF-123-fix ../tree',
   'git worktree add ../GOSURF-123-fix', 'git branch -m old GOSURF-123-fix',
   'git branch', 'git branch --list fix', 'git branch -d fix', 'git branch -vv',
