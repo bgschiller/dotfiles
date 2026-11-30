@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { basename, isAbsolute, relative, resolve } from "node:path";
 
 const OVERRIDE = "LINEAR_BRANCH_GUARD_OVERRIDE";
-const guidance = `We're helping the user document the work they do in Linear. Please create a branch with a Linear ticket prefix, e.g. GOSURF-1234-fix-chromatic. If no ticket exists, find or create one with the MCP server. The user's workspace in Linear is GOSURF.
+const guidance = `We're helping the user document the work they do in Linear. Please create a branch with a Linear ticket prefix, e.g. gosurf-1234-fix-chromatic. If no ticket exists, find or create one with the MCP server. The user's workspace in Linear is GOSURF.
 
 Much work ends up being side-quests and yak-shaving. That's okay—we just want to document it and try to associate it with something else. For example, we might make a ticket that says:
 

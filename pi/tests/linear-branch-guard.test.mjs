@@ -24,7 +24,7 @@ for (const command of [
   const { result } = check(command);
   assert.equal(result?.block, true);
   assert.match(result.reason, /Fix Chromatic log level coverage/);
-  assert.match(result.reason, /GOSURF-1234/);
+  assert.match(result.reason, /e\.g\. gosurf-1234-fix-chromatic\./);
 });
 
 for (const command of [
