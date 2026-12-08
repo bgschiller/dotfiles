@@ -70,6 +70,7 @@ readonly MR_THREADS_NOISE_AUTHORS='[
   "aspect-workflows",
   "superhuman-ee-dispatcher",
   "expresslane-bot_super",
+  "superhuman-express-lane",
   "linear-code",
   "fewm-release-automation"
 ]'
