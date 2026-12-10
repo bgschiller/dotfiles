@@ -6,12 +6,12 @@ set -euo pipefail
 
 usage() {
   cat << 'EOF'
-Usage: mr-threads [mr-number]
+Usage: pr-threads [pr-number]
 
 Retrieve unresolved discussion threads from a merge request or pull request.
 
 Arguments:
-  mr-number    MR/PR number (optional - auto-detects from current branch)
+  pr-number    PR or MR number (optional - auto-detects from current branch)
 
 Platform is auto-detected from git remote URL:
   - gitlab.* -> uses glab CLI
@@ -72,7 +72,8 @@ readonly MR_THREADS_NOISE_AUTHORS='[
   "expresslane-bot_super",
   "superhuman-express-lane",
   "linear-code",
-  "fewm-release-automation"
+  "fewm-release-automation",
+  "extension-release-automation"
 ]'
 
 # jq `def` for filtering: given a comment/note, true if its body is boilerplate
