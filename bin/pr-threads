@@ -80,7 +80,9 @@ readonly MR_THREADS_NOISE_AUTHORS='[
 # or it came from a known machine-generated-comment account.
 readonly MR_THREADS_IS_NOISE_DEF='def is_noise:
   (.body as $b | any($noise[]; . as $p | $b | test($p; "m"))) or
-  ((.author.username // .author.login // "") as $author | $noise_authors | index($author) != null);'
+  ((.author.username // .author.login // "") as $author |
+   ($noise_authors | index($author) != null) or
+   ($author == "sh-manual-jobs" and (.body | test("^### Manual jobs[[:blank:]]*\\r?$"; "m"))));'
 
 # Detect platform from git remote URL
 detect_platform() {
