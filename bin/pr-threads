@@ -73,16 +73,15 @@ readonly MR_THREADS_NOISE_AUTHORS='[
   "superhuman-express-lane",
   "linear-code",
   "fewm-release-automation",
-  "extension-release-automation"
+  "extension-release-automation",
+  "sh-manual-jobs"
 ]'
 
 # jq `def` for filtering: given a comment/note, true if its body is boilerplate
 # or it came from a known machine-generated-comment account.
 readonly MR_THREADS_IS_NOISE_DEF='def is_noise:
   (.body as $b | any($noise[]; . as $p | $b | test($p; "m"))) or
-  ((.author.username // .author.login // "") as $author |
-   ($noise_authors | index($author) != null) or
-   ($author == "sh-manual-jobs" and (.body | test("^### Manual jobs[[:blank:]]*\\r?$"; "m"))));'
+  ((.author.username // .author.login // "") as $author | $noise_authors | index($author) != null);'
 
 # Detect platform from git remote URL
 detect_platform() {
