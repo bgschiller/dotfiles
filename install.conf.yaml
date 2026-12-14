@@ -22,6 +22,8 @@
       path: obsidian/hotkeys.json
     ~/.config/ghostty:
     ~/.config/kitty:
+    ~/.config/rex/init.lua:
+      path: rex/init.lua
     ~/.clang-format: clang-format
     ~/.tmux.conf: tmux.conf
     ~/.config/tmux:
