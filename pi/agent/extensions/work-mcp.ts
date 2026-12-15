@@ -8,7 +8,12 @@ const WORK_HOSTS = ["AMMDL95QH32TN"];
 
 // Work-only MCP servers. Keep these in sync with the user-level mcp.json
 // entries they replace; they live here so home/homelab never load them.
-const WORK_SERVERS: Array<{ name: string; url: string; description: string }> = [
+const WORK_SERVERS: Array<{
+  name: string;
+  url: string;
+  description: string;
+  oauth?: { clientRegistration: "dcr" };
+}> = [
   {
     name: "glean",
     url: "https://grammarly-be.glean.com/mcp/default",
@@ -28,6 +33,12 @@ const WORK_SERVERS: Array<{ name: string; url: string; description: string }> = 
     name: "sourcegraph",
     url: "https://sourcegraph.grammarly.io/.api/mcp",
     description: "Search and navigate Grammarly source code with Sourcegraph.",
+  },
+  {
+    name: "statsig",
+    url: "https://api.statsig.com/v3/mcp",
+    description: "Search and work with Statsig experiments, feature gates, and metrics.",
+    oauth: { clientRegistration: "dcr" },
   },
   {
     name: "sumologic",
@@ -52,10 +63,7 @@ export default function (pi: ExtensionAPI) {
   const isWork = WORK_HOSTS.some((h) => h === host || h === short);
   if (!isWork) return;
 
-  for (const server of WORK_SERVERS) {
-    pi.registerMcpServer(server.name, {
-      url: server.url,
-      description: server.description,
-    });
+  for (const { name, ...config } of WORK_SERVERS) {
+    pi.registerMcpServer(name, config);
   }
 }
