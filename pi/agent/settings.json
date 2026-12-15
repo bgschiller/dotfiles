@@ -52,7 +52,7 @@
     "deepseek/deepseek-v4-pro",
     "deepseek/deepseek-flash"
   ],
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "tuiMode": "regular",
   "terminal": {
@@ -74,6 +74,6 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:mitsupi\",\"scope\":\"user\"}": "1.6.0",
     "{\"source\":\"npm:pi-claude-oauth-adapter\",\"scope\":\"user\"}": "0.2.2",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.86.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
 }

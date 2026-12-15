@@ -35,6 +35,11 @@ const WORK_SERVERS: Array<{
     description: "Search and navigate Grammarly source code with Sourcegraph.",
   },
   {
+    name: "work-gateway",
+    url: "https://ai.barelyhuman.io/mcp?codemode=search_and_execute",
+    description: "Discover and call Superhuman work connectors, including Databricks when enabled.",
+  },
+  {
     name: "statsig",
     url: "https://api.statsig.com/v3/mcp",
     description: "Search and work with Statsig experiments, feature gates, and metrics.",
