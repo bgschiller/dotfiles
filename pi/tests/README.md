@@ -23,3 +23,17 @@ node --test pi/tests/slash-command-usage.test.mjs
 ```
 
 The tests include Pi's real extension loader and editor Tab-completion path.
+
+# Review handoff
+
+`pi/agent/extensions/review-handoff.ts` attaches the new branch summary to
+`mitsupi`'s **Return and fix findings** prompt. If Pi returns without a new
+summary, it warns instead of asking the fixer to guess or use an older review.
+Run `/reload` to pick up the extension in an open Pi session.
+
+```sh
+node --test pi/tests/review-handoff.test.mjs
+```
+
+The test loads the installed `mitsupi` command and uses Pi's session tree,
+substituting the UI and model-generated summary.
