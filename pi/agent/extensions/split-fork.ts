@@ -92,7 +92,7 @@ export default function (pi: ExtensionAPI): void {
 			const shell = shellQuote(process.env.SHELL || "/bin/sh");
 			const result = rexBlock
 				? await pi.exec("rex", ["run", "-b", rexBlock, "--split=right", "-c", ctx.cwd,
-					"--keep-open", "--shell=none", "--", "/bin/sh", "-c", `exec ${piCommand}`])
+					"--shell=none", "--", "/bin/sh", "-c", `exec ${piCommand}`])
 				: await pi.exec("tmux", ["split-window", "-h", "-c", ctx.cwd, "/bin/sh", "-c",
 					`${piCommand}; echo; echo '[split-fork pane exited]'; exec ${shell}`]);
 

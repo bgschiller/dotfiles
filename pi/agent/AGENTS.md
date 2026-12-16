@@ -1,7 +1,6 @@
 # Terminals and worktrees
 
 - For a process Brian should be able to watch or take over (such as a long-running dev server), split the agent's pane in the current Rex tab: `rex run -b "$REX_BLOCK" --split=below --focus=false -c "$PWD" --label dev-server -- COMMAND ...`. Tell Brian the pane label and leave the process running for handoff.
-- Use the `prq` tool when the work needs a separate checkout, such as fixing an unrelated bug on a fresh branch off `main` for its own PR. In Rex, `prq worktree create PROJECT --branch BRANCH --no-focus --json` creates the worktree and opens a background tab. Verify the checkout and branch base before starting work there. Reuse that tab rather than opening a duplicate. To spawn the work, use `rex send --block BLOCK` to spawn a new `pi` process and give it instructions.
 
 # Pi subagent model routing
 
