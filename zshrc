@@ -268,8 +268,24 @@ if [[ -n "$TMUX" ]]; then
   add-zsh-hook precmd _tmux_set_window_name
 fi
 
+# Set Rex tab title from the shell's Git context.
+if [[ -n "$REX_BLOCK" && -z "$TMUX" ]]; then
+  autoload -Uz add-zsh-hook
+  _rex_set_tab_title() {
+    local branch project title=${PWD:t}
+    if branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null); then
+      title=$branch
+      if [[ "$branch" == main ]] && project=$(git rev-parse --show-toplevel 2>/dev/null); then
+        title="${project:t} - main"
+      fi
+    fi
+    rex --autostart=false window rename -- "$title" >/dev/null 2>&1 || true
+  }
+  add-zsh-hook precmd _rex_set_tab_title
+fi
+
 # Auto-start tmux on SSH connections
-if [[ -n "$SSH_CONNECTION" ]] && command -v tmux &> /dev/null && [[ -z "$TMUX" ]]; then
+if [[ -n "$SSH_CONNECTION" ]] && command -v tmux &> /dev/null && [[ -z "$TMUX" && -z "$REX_BLOCK" ]]; then
   # Try to attach to existing session, or create new one
   # When tmux exits, also exit the shell (ending SSH session)
   tmux attach-session -t default || tmux new-session -s default
