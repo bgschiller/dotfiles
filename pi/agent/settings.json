@@ -17,6 +17,7 @@
         "-extensions/loop.ts",
         "-extensions/multi-edit.ts",
         "-extensions/notify.ts",
+        "-extensions/split-fork.ts",
         "+extensions/answer.ts"
       ],
       "skills": [

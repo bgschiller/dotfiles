@@ -1,4 +1,4 @@
-import type { ExtensionAPI, ExtensionCommandContext } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import { existsSync, promises as fs } from "node:fs";
 import * as path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -71,48 +71,34 @@ async function createForkedSession(ctx: ExtensionCommandContext): Promise<string
 
 export default function (pi: ExtensionAPI): void {
 	pi.registerCommand("split-fork", {
-		description: "Fork this session into a new pi process in a right-hand tmux split. Usage: /split-fork [optional prompt]",
+		description: "Fork this session into a right-hand tmux or Rex split. Usage: /split-fork [optional prompt]",
 		handler: async (args, ctx) => {
-			if (!process.env.TMUX) {
-				ctx.ui.notify("/split-fork requires running inside a tmux session.", "warning");
+			const rexBlock = process.env.TMUX ? undefined : process.env.REX_BLOCK;
+			const terminal = rexBlock ? "rex" : process.env.TMUX ? "tmux" : undefined;
+			if (!terminal) {
+				ctx.ui.notify("/split-fork requires running inside tmux or Rex.", "warning");
 				return;
 			}
 
 			const wasBusy = !ctx.isIdle();
 			const prompt = args.trim();
 			const forkedSessionFile = await createForkedSession(ctx);
-			const piCommand = buildPiCommand(forkedSessionFile, prompt);
-
-			// tmux spawns panes from the tmux *server* environment, not this pi
-			// process's env, so PI_CODING_AGENT_DIR (which selects the agent dir +
-			// auth) would be lost. Pass the PI_* vars via `env` scoped to just the
-			// piCommand invocation, rather than `export`ing them into the pane's
-			// shell: `export` sticks around (surviving `exec`) in the plain shell
-			// we fall back to once the forked pi exits, which previously left
-			// leftover panes with e.g. PI_CODING_AGENT=true permanently exported —
-			// tricking things like git-diff-mode into thinking an ordinary human
-			// interactive pane was agent-driven. `env` avoids that entirely since
-			// the vars only apply to the one command being run.
-			const envAssignments = Object.entries(process.env)
-				.filter(([key, value]) => key.startsWith("PI_") && value !== undefined)
-				.map(([key, value]) => `${key}=${shellQuote(value as string)}`)
-				.join(" ");
-
-			// Keep the pane alive on exit so any error output stays visible.
-			const envPrefix = envAssignments ? `env ${envAssignments} ` : "";
-			const paneCommand = `${envPrefix}${piCommand}; echo; echo '[split-fork pane exited]'; exec ${process.env.SHELL || "/bin/sh"}`;
-
-			const result = await pi.exec("tmux", [
-				"split-window",
-				"-h",
-				"-c",
-				ctx.cwd,
-				paneCommand,
-			]);
+			// Pane servers may not inherit Pi's environment. Scope it to the child,
+			// so the tmux fallback shell does not inherit agent markers.
+			const envAssignments = Object.entries(process.env).flatMap(([key, value]) =>
+				key.startsWith("PI_") && value !== undefined ? [shellQuote(`${key}=${value}`)] : [],
+			);
+			const piCommand = `env ${envAssignments.join(" ")} ${buildPiCommand(forkedSessionFile, prompt)}`;
+			const shell = shellQuote(process.env.SHELL || "/bin/sh");
+			const result = rexBlock
+				? await pi.exec("rex", ["run", "-b", rexBlock, "--split=right", "-c", ctx.cwd,
+					"--keep-open", "--shell=none", "--", "/bin/sh", "-c", `exec ${piCommand}`])
+				: await pi.exec("tmux", ["split-window", "-h", "-c", ctx.cwd, "/bin/sh", "-c",
+					`${piCommand}; echo; echo '[split-fork pane exited]'; exec ${shell}`]);
 
 			if (result.code !== 0) {
-				const reason = result.stderr?.trim() || result.stdout?.trim() || "unknown tmux error";
-				ctx.ui.notify(`Failed to launch tmux split: ${reason}`, "error");
+				const reason = result.stderr?.trim() || result.stdout?.trim() || `unknown ${terminal} error`;
+				ctx.ui.notify(`Failed to launch ${terminal} split: ${reason}`, "error");
 				if (forkedSessionFile) {
 					ctx.ui.notify(`Forked session was created: ${forkedSessionFile}`, "info");
 				}
@@ -122,12 +108,12 @@ export default function (pi: ExtensionAPI): void {
 			if (forkedSessionFile) {
 				const fileName = path.basename(forkedSessionFile);
 				const suffix = prompt ? " and sent prompt" : "";
-				ctx.ui.notify(`Forked to ${fileName} in a new tmux split${suffix}.`, "info");
+				ctx.ui.notify(`Forked to ${fileName} in a new ${terminal} split${suffix}.`, "info");
 				if (wasBusy) {
 					ctx.ui.notify("Forked from current committed state (in-flight turn continues in original session).", "info");
 				}
 			} else {
-				ctx.ui.notify("Opened a new tmux split (no persisted session to fork).", "warning");
+				ctx.ui.notify(`Opened a new ${terminal} split (no persisted session to fork).`, "warning");
 			}
 		},
 	});
