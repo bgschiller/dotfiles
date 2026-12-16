@@ -6,7 +6,8 @@ description: Notify the user when requested background work finishes or needs in
 # Get user attention
 
 `~/bin/get-user-attention "CI for feature-x passed"` requests user attention.
-It highlights the tmux window and emits OSC 7501 program status. On local macOS,
+In Rex sessions (`REX_BLOCK` is set), the command does nothing so Rex can handle notifications.
+Outside Rex, it highlights the tmux window and emits OSC 7501 program status. On local macOS,
 it also plays a chime only when Focus/Do Not Disturb is known to be off and no
 application is capturing microphone input. It does
 not send desktop notifications. Requires Node.js on the executing host.

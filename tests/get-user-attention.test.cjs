@@ -52,6 +52,13 @@ test('default notification sets tmux and plays the local chime', () => {
   assert.ok(writes[0][1].startsWith('\x1bPtmux;'));
 });
 
+test('Rex sessions skip terminal status, tmux highlighting, and sound', () => {
+  const env = { REX_BLOCK: 'block-id', TMUX: 'socket', TMUX_PANE: '%7' };
+  for (const args of [[], ['--state', 'working'], ['--state', 'blocked']]) {
+    assert.deepEqual(invoke(args, env), { calls: [], writes: [] });
+  }
+});
+
 test('working is quiet and SSH emits BEL instead of playing sound on the remote host', () => {
   const working = invoke(['--state', 'working'], { TMUX_PANE: '%7' });
   assert.equal(working.calls.length, 1);

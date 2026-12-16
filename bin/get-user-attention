@@ -63,6 +63,7 @@ function main(args) {
   }
   if (!['idle', 'working', 'done', 'blocked', 'error', 'clear'].includes(state)) throw new Error('Invalid state');
   if (typeof app !== 'string' || !/^[A-Za-z0-9_.+-]{1,32}$/.test(app)) throw new Error('Invalid app name');
+  if (process.env.REX_BLOCK) return;
   const attention = ['done', 'blocked', 'error'].includes(state);
   const run = (command, argv) => {
     try { execFileSync(command, argv, { stdio: 'ignore', timeout: 3000 }); return true; }
