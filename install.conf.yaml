@@ -27,6 +27,7 @@
     ~/.clang-format: clang-format
     ~/.tmux.conf: tmux.conf
     ~/.config/tmux:
+    ~/.config/rex:
     ~/.config/ccstatusline:
     ~/.config/evanhahn-sfx:
     ~/.config/espanso/default.yml:
