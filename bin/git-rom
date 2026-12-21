@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# git rmb: rebase a modernize branch onto origin/main, resolving the common
+# git rom: rebase a modernize branch onto origin/main, resolving the common
 # package.json version-bump conflict by keeping origin/main's version and the
 # branch's other package.json changes, then regenerating pnpm-lock.yaml.
 
 err() {
-  printf 'git rmb: error: %s\n' "$*" >&2
+  printf 'git rom: error: %s\n' "$*" >&2
 }
 
 info() {
-  printf 'git rmb: %s\n' "$*"
+  printf 'git rom: %s\n' "$*"
 }
 
 rebase_in_progress() {
@@ -160,21 +160,26 @@ resolve_conflicts_once() {
 
 usage() {
   cat <<'EOF'
-usage: git rmb [--no-push]
+usage: git rom [-n] [--no-push]
 
-Rebase a modernize branch onto origin/main, resolving the common
+Fetch origin, then rebase a modernize branch onto origin/main, resolving the common
 package.json version-bump conflict, then push with --force-with-lease.
 
 options:
+  -n          Pass --no-verify to git push to skip the pre-push hook.
   --no-push   Skip pushing after a successful rebase.
 EOF
 }
 
 main() {
   local push=1
+  local push_args=(--force-with-lease)
   local arg
   for arg in "$@"; do
     case "$arg" in
+      -n)
+        push_args+=(--no-verify)
+        ;;
       --no-push)
         push=0
         ;;
@@ -190,7 +195,8 @@ main() {
     esac
   done
 
-  git rev-parse --show-toplevel >/dev/null
+  info "fetching origin"
+  git fetch origin
 
   local original_head=""
 
@@ -199,20 +205,7 @@ main() {
   else
     original_head=$(git rev-parse HEAD)
     info "rebasing onto origin/main"
-    if git rebase origin/main; then
-      info "rebase completed without conflicts"
-      if [[ "$(git rev-parse HEAD)" == "$original_head" ]]; then
-        info "branch was already up to date; nothing to push"
-        exit 0
-      fi
-      if (( push )); then
-        info "pushing with --force-with-lease"
-        git push --force-with-lease
-      else
-        info "skipping push (--no-push)"
-      fi
-      exit 0
-    fi
+    git rebase origin/main || rebase_in_progress || exit 1
   fi
 
   while rebase_in_progress; do
@@ -229,8 +222,8 @@ main() {
     exit 0
   fi
   if (( push )); then
-    info "pushing with --force-with-lease"
-    git push --force-with-lease
+    info "pushing with ${push_args[*]}"
+    git push "${push_args[@]}"
   else
     info "skipping push (--no-push)"
   fi
