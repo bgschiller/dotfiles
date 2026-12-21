@@ -2,6 +2,12 @@
 
 - For a process Brian should be able to watch or take over (such as a long-running dev server), split the agent's pane in the current Rex tab: `rex run -b "$REX_BLOCK" --split=below --focus=false -c "$PWD" --label dev-server -- COMMAND ...`. Tell Brian the pane label and leave the process running for handoff.
 
+# MCP integrations
+
+- Prefer built-in MCP integrations when available.
+- In codemode, use `return await api()` to discover available integrations. For example, `return await api("mcp__linear")` lists Linear tools.
+- Let Pi's built-in MCP client handle authentication. If a server needs sign-in, ask Brian to sign in through `/mcp`.
+
 # Pi subagent model routing
 
 In Pi, use configured subagent models rather than Cursor model slugs from `.cursor/rules/pstack-models.mdc` or similar Cursor-specific routing files. Omit explicit model arguments so Pi's configured per-agent overrides apply, unless the user explicitly requests a model for that run. Keep the repository's shared Cursor configuration unchanged.
