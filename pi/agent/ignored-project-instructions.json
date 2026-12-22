@@ -1,8 +1,14 @@
 {
   "repositories": {
     "github.com/superhumans-org/product": {
-      "skills": ["pr-interview"],
-      "files": []
+      "skills": ["pr-interview", "readout-style"],
+      "files": [
+        "docs/agent-guidance.md",
+        "docs/agents/commands.md",
+        "apps/docs/docs/writing-style.md",
+        "CONTRIBUTING.md",
+        ".cursor/rules/pstack-models.mdc"
+      ]
     }
   }
 }
